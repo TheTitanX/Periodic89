@@ -1,0 +1,95 @@
+ph(args)
+:Prgm
+:Local rxmode,rxval,rxans,rxtitle,rxunit
+:If getType(args) != "LIST" Then
+:Dialog
+:Title "Input error"
+:Text "Use {mode,value}."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If dim(args) != 2 Then
+:Dialog
+:Title "Input error"
+:Text "Enter two values."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:args[1]→rxmode
+:args[2]→rxval
+:If getType(rxmode) != "NUM" Then
+:Dialog
+:Title "Input error"
+:Text "Enter a numeric mode."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If getType(rxval) != "NUM" Then
+:Dialog
+:Title "Input error"
+:Text "Enter a numeric value."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxmode != 1 and rxmode != 2 and rxmode != 3 and rxmode != 4 Then
+:Dialog
+:Title "Input error"
+:Text "Mode must be 1-4."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If (rxmode=1 or rxmode=3) and rxval<0 Then
+:Dialog
+:Title "Input error"
+:Text "Concentration is negative."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If (rxmode=1 or rxmode=3) and rxval=0 Then
+:Dialog
+:Title "Input error"
+:Text "Concentration must be >0."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxmode=1 Then
+:0-log(rxval)→rxans
+:"pH"→rxtitle
+:""→rxunit
+:EndIf
+:If rxmode=2 Then
+:10^(0-rxval)→rxans
+:"H+ concentration"→rxtitle
+:" mol/L"→rxunit
+:EndIf
+:If rxmode=3 Then
+:14+log(rxval)→rxans
+:"pH at 25 C"→rxtitle
+:""→rxunit
+:EndIf
+:If rxmode=4 Then
+:10^(0-rxval)→rxans
+:"OH- concentration"→rxtitle
+:" mol/L"→rxunit
+:EndIf
+:Dialog
+:Title rxtitle
+:Text string(approx(rxans))&rxunit
+:EndDlog
+:ClrIO
+:DispHome
+:EndPrgm
