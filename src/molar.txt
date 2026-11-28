@@ -1,0 +1,75 @@
+molar(args)
+:Prgm
+:Local rxmol,rxvol
+:If getType(args) != "LIST" Then
+:Dialog
+:Title "Input error"
+:Text "Use {moles,liters}."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If dim(args) != 2 Then
+:Dialog
+:Title "Input error"
+:Text "Enter two values."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:args[1]→rxmol
+:args[2]→rxvol
+:If getType(rxmol) != "NUM" Then
+:Dialog
+:Title "Input error"
+:Text "Enter numeric moles."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If getType(rxvol) != "NUM" Then
+:Dialog
+:Title "Input error"
+:Text "Enter numeric volume."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxmol<0 Then
+:Dialog
+:Title "Input error"
+:Text "Moles cannot be negative."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxvol<0 Then
+:Dialog
+:Title "Input error"
+:Text "Volume cannot be negative."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxvol=0 Then
+:Dialog
+:Title "Input error"
+:Text "Volume must exceed zero."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:Dialog
+:Title "Molarity"
+:Text string(approx(rxmol/rxvol))&" mol/L"
+:EndDlog
+:ClrIO
+:DispHome
+:EndPrgm
