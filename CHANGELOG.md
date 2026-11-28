@@ -9,7 +9,8 @@
 - Optimized lookup and formula calculations; adopted z-prefixed internal parser libraries.
 - Added native AMS input dialogs and improved error handling.
 - Tested on an original TI-89 with AMS 2.09.
-- Pending: scientific audit, cleanup, final distribution and clean-install QA.
+- Independent AI-assisted scientific database review: adopted revised predicted configurations for Ds (110) and Rg (111), synchronized the CSV and native database, and verified all 590 field values and binary lengths/checksum.
+- Pending: revised database hardware verification, current-folder preservation, alternative spellings, cleanup, final distribution and clean-install QA.
 
 ## v89.0 — 1999/2000
 
