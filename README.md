@@ -1,6 +1,6 @@
 # Periodic Table v89.2 (Periodic89)
 
-**By Michael Brunner (Titan_X) | 1999–2026**
+**By Michael Brunner (Titan_X) | Originally developed in 1999 • Revised in 2026**
 
 A periodic table reference and chemistry toolkit written in TI-BASIC for the original TI-89.
 
