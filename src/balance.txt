@@ -1,0 +1,279 @@
+balance(reaction)
+:Prgm
+:Local rxsep,rxlen,rxside,rxsect,rxpos,rxch,rxterm,rxterms,rxsign,rxn
+:Local rxmat,rxrr,rxcoef,rxscale,rxval,rxres,rxrow,rxcol
+:Local rxfull,rxused,rxrows,rxvec
+:setFold(periodic)
+:If getType(reaction) != "STR" Then
+:Dialog
+:Title "Input error"
+:Text "Enter a reaction string."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:inString(reaction,"=")→rxsep
+:dim(reaction)→rxlen
+:If rxsep=0 Then
+:Dialog
+:Title "Separator error"
+:Text "Use = between sides."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxsep=1 or rxsep=rxlen Then
+:Dialog
+:Title "Input error"
+:Text "Missing chemical formula."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If inString(reaction,"=",rxsep+1)>0 Then
+:Dialog
+:Title "Separator error"
+:Text "Use only one =."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:{"","","","","","","","","",""}→rxterms
+:newList(10)→rxsign
+:0→rxn
+:For rxside,1,2
+:If rxside=1 Then
+:left(reaction,rxsep-1)&"+"→rxsect
+:Else
+:mid(reaction,rxsep+1,rxlen-rxsep)&"+"→rxsect
+:EndIf
+:""→rxterm
+:For rxpos,1,dim(rxsect)
+:mid(rxsect,rxpos,1)→rxch
+:If rxch="+" Then
+:If dim(rxterm)=0 Then
+:Dialog
+:Title "Input error"
+:Text "Missing chemical formula."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:rxn+1→rxn
+:If rxn>10 Then
+:Dialog
+:Title "Input error"
+:Text "Maximum 10 species."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:rxterm→rxterms[rxn]
+:3-2*rxside→rxsign[rxn]
+:""→rxterm
+:Else
+:If rxch != " " Then
+:rxterm&rxch→rxterm
+:EndIf
+:EndIf
+:EndFor
+:EndFor
+:If getMode("Exact/Approx")="APPROXIMATE" Then
+:Dialog
+:Title "Mode error"
+:Text "Set Exact/Approx to EXACT."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:ClrIO
+:Output 3,3,"PERIODIC v89.2"
+:Output 14,3,"Equation balancer"
+:Output 26,3,left(reaction,22)
+:Output 40,3,"Reading formulas..."
+:Output 53,3,"[####------------] 1/4"
+:newList(118)→rxused
+:For rxcol,1,rxn
+:If dim(rxterms[rxcol])>200 Then
+:0→zzvalid
+:Else
+:If inString(rxterms[rxcol],".")=0 Then
+:zsegprse(rxterms[rxcol])
+:Else
+:zfrmprse(rxterms[rxcol])
+:EndIf
+:EndIf
+:If zzvalid=0 Then
+:Dialog
+:Title "Invalid formula"
+:Text rxterms[rxcol]
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:rxused+zzcounts→rxused
+:list▸mat(zzcounts*rxsign[rxcol],1)→rxvec
+:If rxcol=1 Then
+:rxvec→rxfull
+:Else
+:augment(rxfull,rxvec)→rxfull
+:EndIf
+:EndFor
+:ClrIO
+:Output 3,3,"PERIODIC v89.2"
+:Output 14,3,"Equation balancer"
+:Output 26,3,left(reaction,22)
+:Output 40,3,"Building matrix..."
+:Output 53,3,"[########--------] 2/4"
+:0→rxrows
+:For rxrow,1,118
+:If rxused[rxrow]>0 Then
+:subMat(rxfull,rxrow,1,rxrow,rxn)→rxvec
+:If rxrows=0 Then
+:rxvec→rxmat
+:Else
+:augment(rxmat;rxvec)→rxmat
+:EndIf
+:rxrows+1→rxrows
+:EndIf
+:EndFor
+:If rxrows<rxn-1 Then
+:Dialog
+:Title "Balance error"
+:Text "No unique positive balance."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:ClrIO
+:Output 3,3,"PERIODIC v89.2"
+:Output 14,3,"Equation balancer"
+:Output 26,3,left(reaction,22)
+:Output 40,3,"Solving matrix..."
+:Output 53,3,"[############----] 3/4"
+:rref(rxmat)→rxrr
+:newList(rxn)→rxcoef
+:1→rxscale
+:For rxrow,1,rxn-1
+:If rxrr[rxrow,rxrow] != 1 Then
+:Dialog
+:Title "Balance error"
+:Text "No unique positive balance."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:0-rxrr[rxrow,rxn]→rxval
+:If rxval<=0 Then
+:Dialog
+:Title "Balance error"
+:Text "No unique positive balance."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:rxval→rxcoef[rxrow]
+:lcm(rxscale,getDenom(rxval))→rxscale
+:EndFor
+:If rxrows>rxn-1 Then
+:If rxrr[rxn,rxn] != 0 Then
+:Dialog
+:Title "Balance error"
+:Text "No unique positive balance."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:EndIf
+:1→rxcoef[rxn]
+:rxcoef*rxscale→rxcoef
+:For rxcol,1,rxn
+:If rxcoef[rxcol] != iPart(rxcoef[rxcol]) Then
+:Dialog
+:Title "Balance error"
+:Text "Noninteger coefficient."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:EndFor
+:ClrIO
+:Output 3,3,"PERIODIC v89.2"
+:Output 14,3,"Equation balancer"
+:Output 26,3,left(reaction,22)
+:Output 40,3,"Checking atoms..."
+:Output 53,3,"[################] 4/4"
+:If rowNorm(rxmat*list▸mat(rxcoef,1)) != 0 Then
+:Dialog
+:Title "Balance error"
+:Text "Atom check failed."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:""→rxres
+:For rxcol,1,rxn
+:If rxcol>1 Then
+:If rxsign[rxcol]=rxsign[rxcol-1] Then
+:rxres&"+"→rxres
+:Else
+:rxres&"="→rxres
+:EndIf
+:EndIf
+:If rxcoef[rxcol]>1 Then
+:rxres&string(rxcoef[rxcol])→rxres
+:EndIf
+:rxres&rxterms[rxcol]→rxres
+:EndFor
+:If dim(rxres)<=24 Then
+:Dialog
+:Title "Balanced equation"
+:Text rxres
+:EndDlog
+:Else
+:For rxcol,1,rxn
+:Dialog
+:Title "Balanced coefficient"
+:Text rxterms[rxcol]
+:Text "Coefficient: "&string(rxcoef[rxcol])
+:EndDlog
+:If ok=0 Then
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:EndFor
+:EndIf
+:setFold(main)
+:ClrIO
+:DispHome
+:EndPrgm

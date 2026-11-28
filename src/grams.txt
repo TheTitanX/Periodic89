@@ -1,0 +1,69 @@
+grams(args)
+:Prgm
+:Local rxform,rxamt,rxidx,rxtotal,rxwt
+:setFold(periodic)
+:If getType(args) != "LIST" Then
+:Dialog
+:Title "Input error"
+:Text "Use {formula,moles}."
+:EndDlog
+:setFold(main)
+:Return
+:EndIf
+:If dim(args) != 2 Then
+:Dialog
+:Title "Input error"
+:Text "Use {formula,moles}."
+:EndDlog
+:setFold(main)
+:Return
+:EndIf
+:args[1]→rxform
+:args[2]→rxamt
+:If getType(rxamt) != "NUM" Then
+:Dialog
+:Title "Input error"
+:Text "Enter numeric moles."
+:EndDlog
+:setFold(main)
+:Return
+:EndIf
+:If rxamt<0 Then
+:Dialog
+:Title "Input error"
+:Text "Moles cannot be negative."
+:EndDlog
+:setFold(main)
+:Return
+:EndIf
+:zfrmprse(rxform)
+:If zzvalid=0 Then
+:Dialog
+:Title "Error"
+:Text "Invalid chemical formula."
+:EndDlog
+:setFold(main)
+:Return
+:EndIf
+:0→rxtotal
+:For rxidx,1,118
+:If zzcounts[rxidx]>0 Then
+:(dat[3])[rxidx]→rxwt
+:If left(rxwt,1)="[" Then
+:Dialog
+:Title "Error"
+:Text "No standard atomic weight."
+:EndDlog
+:setFold(main)
+:Return
+:EndIf
+:rxtotal+expr(rxwt)*zzcounts[rxidx]→rxtotal
+:EndIf
+:EndFor
+:Dialog
+:Title "Mass"
+:Text rxform
+:Text string(approx(rxamt*rxtotal))&" g"
+:EndDlog
+:setFold(main)
+:EndPrgm

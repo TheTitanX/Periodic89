@@ -1,0 +1,87 @@
+gas(args)
+:Prgm
+:Local rxidx,rxval,rxzero,rxp,rxvol,rxmol,rxtemp,rxr,rxans,rxunit,rxtitle
+:If getType(args) != "LIST" Then
+:Dialog
+:Title "Input error"
+:Text "Use {P,V,n,T}."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If dim(args) != 4 Then
+:Dialog
+:Title "Input error"
+:Text "Enter four values."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:0→rxzero
+:For rxidx,1,4
+:args[rxidx]→rxval
+:If getType(rxval) != "NUM" Then
+:Dialog
+:Title "Input error"
+:Text "Enter numeric values."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxval<0 Then
+:Dialog
+:Title "Input error"
+:Text "Values cannot be negative."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxval=0 Then
+:rxzero+1→rxzero
+:EndIf
+:EndFor
+:If rxzero != 1 Then
+:Dialog
+:Title "Input error"
+:Text "Use one zero for unknown."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:args[1]→rxp
+:args[2]→rxvol
+:args[3]→rxmol
+:args[4]→rxtemp
+:0.082057366→rxr
+:If rxp=0 Then
+:rxmol*rxr*rxtemp/rxvol→rxans
+:"Pressure"→rxtitle
+:" atm"→rxunit
+:EndIf
+:If rxvol=0 Then
+:rxmol*rxr*rxtemp/rxp→rxans
+:"Volume"→rxtitle
+:" L"→rxunit
+:EndIf
+:If rxmol=0 Then
+:rxp*rxvol/(rxr*rxtemp)→rxans
+:"Amount"→rxtitle
+:" mol"→rxunit
+:EndIf
+:If rxtemp=0 Then
+:rxp*rxvol/(rxmol*rxr)→rxans
+:"Temperature"→rxtitle
+:" K"→rxunit
+:EndIf
+:Dialog
+:Title rxtitle
+:Text string(approx(rxans))&rxunit
+:EndDlog
+:ClrIO
+:DispHome
+:EndPrgm

@@ -1,0 +1,92 @@
+zsegprse(formula)
+:Prgm
+:Local rxpos,rxch,rxnum,rxplace,rxmult,rxdepth,rxstack,rxkind
+:Local rxsym,rxidx,rxseen,rxatoms,rxsyms,rxhit
+:0→zzvalid
+:newList(118)→zzcounts
+:If getType(formula) != "STR" Then
+:Return
+:EndIf
+:If dim(formula)=0 or dim(formula)>200 Then
+:Return
+:EndIf
+:"|H|||He||Li||Be||B|||C|||N|||O|||F|||Ne||Na||Mg||Al||Si||P|||S|||Cl||Ar||K|||Ca||Sc||Ti||V|||Cr||Mn||Fe||Co||Ni||Cu||Zn|"→rxsyms
+:rxsyms&"|Ga||Ge||As||Se||Br||Kr||Rb||Sr||Y|||Zr||Nb||Mo||Tc||Ru||Rh||Pd||Ag||Cd||In||Sn||Sb||Te||I|||Xe||Cs||Ba||La||Ce||Pr||Nd|"→rxsyms
+:rxsyms&"|Pm||Sm||Eu||Gd||Tb||Dy||Ho||Er||Tm||Yb||Lu||Hf||Ta||W|||Re||Os||Ir||Pt||Au||Hg||Tl||Pb||Bi||Po||At||Rn||Fr||Ra||Ac||Th|"→rxsyms
+:rxsyms&"|Pa||U|||Np||Pu||Am||Cm||Bk||Cf||Es||Fm||Md||No||Lr||Rf||Db||Sg||Bh||Hs||Mt||Ds||Rg||Cn||Nh||Fl||Mc||Lv||Ts||Og|"→rxsyms
+:dim(formula)→rxpos
+:0→rxnum
+:1→rxplace
+:1→rxmult
+:0→rxdepth
+:newList(32)→rxstack
+:newList(32)→rxkind
+:newList(32)→rxatoms
+:0→rxseen
+:While rxpos>0
+:ord(mid(formula,rxpos,1))→rxch
+:If rxch>47 and rxch<58 Then
+:rxnum+(rxch-48)*rxplace→rxnum
+:10*rxplace→rxplace
+:Else
+:If rxplace=1 Then
+:1→rxnum
+:Else
+:If rxnum=0 Then
+:Return
+:EndIf
+:EndIf
+:If rxch=41 or rxch=93 Then
+:rxdepth+1→rxdepth
+:If rxdepth>32 Then
+:Return
+:EndIf
+:rxnum→rxstack[rxdepth]
+:rxch→rxkind[rxdepth]
+:rxseen→rxatoms[rxdepth]
+:rxmult*rxnum→rxmult
+:Else
+:If rxch=40 or rxch=91 Then
+:If rxplace != 1 or rxdepth=0 Then
+:Return
+:EndIf
+:If rxseen=rxatoms[rxdepth] Then
+:Return
+:EndIf
+:If (rxch=40 and rxkind[rxdepth] != 41) or (rxch=91 and rxkind[rxdepth] != 93) Then
+:Return
+:EndIf
+:rxmult/rxstack[rxdepth]→rxmult
+:rxdepth-1→rxdepth
+:Else
+:mid(formula,rxpos,1)→rxsym
+:If rxch>96 and rxch<123 Then
+:rxpos-1→rxpos
+:If rxpos<1 Then
+:Return
+:EndIf
+:ord(mid(formula,rxpos,1))→rxch
+:mid(formula,rxpos,1)&rxsym→rxsym
+:EndIf
+:If rxch<65 or rxch>90 Then
+:Return
+:EndIf
+:inString(rxsyms,"|"&rxsym&"|")→rxhit
+:If rxhit=0 Then
+:Return
+:EndIf
+:1+iPart((rxhit-1)/4)→rxidx
+:zzcounts[rxidx]+rxnum*rxmult→zzcounts[rxidx]
+:rxseen+1→rxseen
+:EndIf
+:EndIf
+:0→rxnum
+:1→rxplace
+:EndIf
+:rxpos-1→rxpos
+:EndWhile
+:If rxdepth != 0 or rxplace != 1 or rxseen=0 Then
+:Return
+:EndIf
+:1→zzvalid
+:EndPrgm

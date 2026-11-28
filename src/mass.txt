@@ -1,0 +1,70 @@
+mass(formula)
+:Prgm
+:Local rxidx,rxtotal,rxwt,rxct,rxids,rxk,rxnum,rxparts
+:setFold(periodic)
+:If getType(formula) != "STR" Then
+:Dialog
+:Title "Error"
+:Text "Invalid chemical formula."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If dim(formula)=0 or dim(formula)>200 Then
+:Dialog
+:Title "Error"
+:Text "Invalid chemical formula."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:zfrmprse(formula)
+:If zzvalid=0 Then
+:Dialog
+:Title "Error"
+:Text "Invalid chemical formula."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:zzcounts→rxct
+:seq(rxidx,rxidx,1,118)→rxids
+:SortD rxct,rxids
+:0→rxtotal
+:0→rxnum
+:newList(118)→rxparts
+:For rxk,1,118
+:If rxct[rxk]=0 Then
+:Exit
+:EndIf
+:rxnum+1→rxnum
+:rxids[rxk]→rxidx
+:(dat[3])[rxidx]→rxwt
+:If left(rxwt,1)="[" Then
+:Dialog
+:Title "Error"
+:Text "No standard atomic weight."
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:expr(rxwt)*zzcounts[rxidx]→rxparts[rxidx]
+:rxtotal+rxparts[rxidx]→rxtotal
+:EndFor
+:Dialog
+:Title "Molar mass"
+:Text formula
+:Text string(approx(rxtotal))&" g/mol"
+:EndDlog
+:setFold(main)
+:ClrIO
+:DispHome
+:EndPrgm

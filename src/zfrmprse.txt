@@ -1,0 +1,70 @@
+zfrmprse(formula)
+:Prgm
+:Local rxlen,rxpos,rxcut,rxseg,rxcoef,rxn,rxch,rxacc,rxfirst
+:0→zzvalid
+:newList(118)→zzcounts
+:If getType(formula) != "STR" Then
+:Return
+:EndIf
+:dim(formula)→rxlen
+:If rxlen=0 or rxlen>200 Then
+:Return
+:EndIf
+:If inString(formula,".")=0 Then
+:zsegprse(formula)
+:Return
+:EndIf
+:newList(118)→rxacc
+:1→rxpos
+:1→rxfirst
+:While rxpos<=rxlen
+:inString(formula,".",rxpos)→rxcut
+:If rxcut=0 Then
+:rxlen+1→rxcut
+:EndIf
+:If rxcut=rxpos Then
+:0→zzvalid
+:Return
+:EndIf
+:mid(formula,rxpos,rxcut-rxpos)→rxseg
+:1→rxcoef
+:If rxfirst=0 Then
+:1→rxn
+:0→rxcoef
+:While rxn<=dim(rxseg)
+:ord(mid(rxseg,rxn,1))→rxch
+:If rxch<48 or rxch>57 Then
+:Exit
+:EndIf
+:If rxn=1 and rxch=48 Then
+:0→zzvalid
+:Return
+:EndIf
+:10*rxcoef+rxch-48→rxcoef
+:rxn+1→rxn
+:EndWhile
+:If rxn>dim(rxseg) Then
+:0→zzvalid
+:Return
+:EndIf
+:If rxn=1 Then
+:1→rxcoef
+:Else
+:mid(rxseg,rxn,dim(rxseg)-rxn+1)→rxseg
+:EndIf
+:EndIf
+:zsegprse(rxseg)
+:If zzvalid=0 Then
+:Return
+:EndIf
+:rxacc+zzcounts*rxcoef→rxacc
+:If rxcut=rxlen Then
+:0→zzvalid
+:Return
+:EndIf
+:0→rxfirst
+:rxcut+1→rxpos
+:EndWhile
+:rxacc→zzcounts
+:1→zzvalid
+:EndPrgm

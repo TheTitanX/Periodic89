@@ -1,0 +1,86 @@
+dilute(args)
+:Prgm
+:Local rxidx,rxval,rxzero,rxm1,rxv1,rxm2,rxv2,rxans,rxunit,rxtitle
+:If getType(args) != "LIST" Then
+:Dialog
+:Title "Input error"
+:Text "Use {M1,V1,M2,V2}."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If dim(args) != 4 Then
+:Dialog
+:Title "Input error"
+:Text "Enter four values."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:0→rxzero
+:For rxidx,1,4
+:args[rxidx]→rxval
+:If getType(rxval) != "NUM" Then
+:Dialog
+:Title "Input error"
+:Text "Enter numeric values."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxval<0 Then
+:Dialog
+:Title "Input error"
+:Text "Values cannot be negative."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:If rxval=0 Then
+:rxzero+1→rxzero
+:EndIf
+:EndFor
+:If rxzero != 1 Then
+:Dialog
+:Title "Input error"
+:Text "Use one zero for unknown."
+:EndDlog
+:ClrIO
+:DispHome
+:Return
+:EndIf
+:args[1]→rxm1
+:args[2]→rxv1
+:args[3]→rxm2
+:args[4]→rxv2
+:If rxm1=0 Then
+:rxm2*rxv2/rxv1→rxans
+:"Initial molarity"→rxtitle
+:" mol/L"→rxunit
+:EndIf
+:If rxv1=0 Then
+:rxm2*rxv2/rxm1→rxans
+:"Initial volume"→rxtitle
+:" L"→rxunit
+:EndIf
+:If rxm2=0 Then
+:rxm1*rxv1/rxv2→rxans
+:"Final molarity"→rxtitle
+:" mol/L"→rxunit
+:EndIf
+:If rxv2=0 Then
+:rxm1*rxv1/rxm2→rxans
+:"Final volume"→rxtitle
+:" L"→rxunit
+:EndIf
+:Dialog
+:Title rxtitle
+:Text string(approx(rxans))&rxunit
+:EndDlog
+:ClrIO
+:DispHome
+:EndPrgm
