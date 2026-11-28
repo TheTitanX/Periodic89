@@ -1,0 +1,25 @@
+# Hardware regression checklist
+
+Target: original TI-89, AMS 2.09. Run from Home or the native menu. Approximate results are subject to displayed precision and final database audit.
+
+| Command | Expected |
+| --- | --- |
+| `periodic\lookup("Tung")` | Tungsten |
+| `periodic\lookup(118)` | Oganesson |
+| `periodic\lookup("ium")` | Multiple matches |
+| `periodic\mass("Ca(OH)2")` | 74.092 g/mol |
+| `periodic\mass("Co")` | 58.933 g/mol |
+| `periodic\mass("CO")` | 28.010 g/mol |
+| `periodic\mass("CuSO4.5H2O")` | About 249.68 g/mol |
+| `periodic\mass("H0O")` | Invalid formula |
+| `periodic\mass("Og")` | No standard atomic weight |
+| `periodic\percent("H2O")` | H ~11.19%, O ~88.81% |
+| `periodic\balance("H2+O2=H2O")` | 2H2+O2=2H2O |
+| `periodic\grams({"H2O",2})` | 36.03 g |
+| `periodic\moles({"H2O",18.015})` | 1 mol |
+| `periodic\gas({1,0,1,273.15})` | About 22.414 L |
+| `periodic\molar({0.5,2})` | 0.25 mol/L |
+| `periodic\dilute({2,0.1,0.5,0})` | 0.4 L |
+| `periodic\ph({1,0.001})` | pH 3 |
+
+Also verify ESC cancellation, invalid numeric inputs, all gas/dilution unknown selections, all four pH modes, nested brackets, multiple hydrate segments, repeated runs, and clean installation. Verify temporary variables are removed after the planned cleanup revision.
