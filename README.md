@@ -1,6 +1,6 @@
 # Periodic Table v89.2 (Periodic89)
 
-**By Mike Brunner (TITAN) | 1999–2026**
+**By Michael Brunner (Titan_X) | 1999–2026**
 
 A periodic table reference and chemistry toolkit written in TI-BASIC for the original TI-89.
 
@@ -8,7 +8,7 @@ A periodic table reference and chemistry toolkit written in TI-BASIC for the ori
 
 ## A little history
 
-I originally wrote Periodic Table in 1999 while attending Largo High School. In 2026, I loaded the old program onto my 28-year-old TI-89, which still works and even has its original backup battery installed. After revisiting a bug reported in a review of the original release, I decided to fix it, update the periodic table and add features to make the program more useful to chemistry students.
+I originally wrote Periodic Table in 1999 while attending Largo High School. In 2026, I loaded the old program onto my 28-year-old TI-89. After revisiting a bug reported in a review of the original release, I decided to fix it, update the periodic table and add features to make the program more useful to chemistry students.
 
 ## Features
 
@@ -55,7 +55,7 @@ The balancer conserves atoms; it does not establish whether a reaction can actua
 
 ## Acknowledgments
 
-Thank you to the person who reviewed the original program on ticalc.org and brought the bug to my attention. A shout-out to the Largo High School Class of 2000!
+Thank you to the person who reviewed the original program on ticalc.org and brought the bug to my attention. A shout-out to the Largo High School class of 2000!
 
 This release is dedicated to the memory of my high school chemistry teacher, Jane Lechman, who I learned passed away in 2026. Thank you, Mrs. Lechman.
 
@@ -63,4 +63,4 @@ Thanks also to the TI calculator programming community and ticalc.org for preser
 
 ## License
 
-MIT — Copyright (c) 1999–2026 Mike Brunner (TITAN).
+MIT — Copyright (c) 1999–2026 Michael Brunner (Titan_X).
