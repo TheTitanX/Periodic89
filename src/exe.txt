@@ -1,0 +1,358 @@
+exe()
+:Prgm
+:Local uimain,uichoice,uiunk,uiform
+:Local rxin1,rxin2,rxin3,rxin4,uitext,uivals,uiidx,uival,uigood
+:1→uimain
+:Loop
+:setFold(periodic)
+:Dialog
+:Title "Periodic v89.2"
+:DropDown "Tool",{"Element lookup","Molar mass","Mass percent","Balance equation","Conversions","About","Exit"},uimain
+:EndDlog
+:If ok=0 or uimain=7 Then
+:Exit
+:EndIf
+:If uimain=6 Then
+:Dialog
+:Title "Periodic v89.2"
+:Text "By Mike Brunner"
+:Text "Copyright 1999-2026 TITAN"
+:EndDlog
+:Cycle
+:EndIf
+:If uimain!=5 Then
+:""→uiform
+:If uimain=1 Then
+:Dialog
+:Title "Element lookup"
+:Request "Number/name/sym",uiform
+:EndDlog
+:If ok=1 Then
+:lookup(uiform)
+:EndIf
+:EndIf
+:If uimain=2 Then
+:Dialog
+:Title "Molar mass"
+:Request "Formula",uiform
+:EndDlog
+:If ok=1 Then
+:mass(uiform)
+:EndIf
+:EndIf
+:If uimain=3 Then
+:Dialog
+:Title "Mass percent"
+:Request "Formula",uiform
+:EndDlog
+:If ok=1 Then
+:percent(uiform)
+:EndIf
+:EndIf
+:If uimain=4 Then
+:Dialog
+:Title "Balance equation"
+:Request "Equation",uiform
+:EndDlog
+:If ok=1 Then
+:balance(uiform)
+:EndIf
+:EndIf
+:Cycle
+:EndIf
+:1→uichoice
+:Loop
+:setFold(periodic)
+:Dialog
+:Title "Conversions"
+:DropDown "Tool",{"Moles to grams","Grams to moles","Ideal gas law","Molarity","Dilution","pH / pOH","Back"},uichoice
+:EndDlog
+:If ok=0 or uichoice=7 Then
+:Exit
+:EndIf
+:""→uiform
+:""→rxin1
+:""→rxin2
+:""→rxin3
+:""→rxin4
+:0→uiunk
+:If uichoice=1 Then
+:Dialog
+:Title "Moles to grams"
+:Request "Formula",uiform
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:Dialog
+:Title "Moles to grams"
+:Request "Moles (mol)",rxin1,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:{rxin1}→uitext
+:EndIf
+:If uichoice=2 Then
+:Dialog
+:Title "Grams to moles"
+:Request "Formula",uiform
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:Dialog
+:Title "Grams to moles"
+:Request "Mass (g)",rxin1,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:{rxin1}→uitext
+:EndIf
+:If uichoice=3 Then
+:2→uiunk
+:Dialog
+:Title "Ideal gas law"
+:DropDown "Solve for",{"Pressure","Volume","Amount","Temperature"},uiunk
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:If uiunk=1 Then
+:"0"→rxin1
+:Dialog
+:Title "Find pressure"
+:Request "V (L)",rxin2,0
+:Request "n (mol)",rxin3,0
+:Request "T (K)",rxin4,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=2 Then
+:"0"→rxin2
+:Dialog
+:Title "Find volume"
+:Request "P (atm)",rxin1,0
+:Request "n (mol)",rxin3,0
+:Request "T (K)",rxin4,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=3 Then
+:"0"→rxin3
+:Dialog
+:Title "Find amount"
+:Request "P (atm)",rxin1,0
+:Request "V (L)",rxin2,0
+:Request "T (K)",rxin4,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=4 Then
+:"0"→rxin4
+:Dialog
+:Title "Find temperature"
+:Request "P (atm)",rxin1,0
+:Request "V (L)",rxin2,0
+:Request "n (mol)",rxin3,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:{rxin1,rxin2,rxin3,rxin4}→uitext
+:EndIf
+:If uichoice=5 Then
+:4→uiunk
+:Dialog
+:Title "Solution dilution"
+:DropDown "Solve for",{"Initial molarity","Initial volume","Final molarity","Final volume"},uiunk
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:If uiunk=1 Then
+:"0"→rxin1
+:Dialog
+:Title "Find initial molarity"
+:Request "V1 (L)",rxin2,0
+:Request "M2 (mol/L)",rxin3,0
+:Request "V2 (L)",rxin4,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=2 Then
+:"0"→rxin2
+:Dialog
+:Title "Find initial volume"
+:Request "M1 (mol/L)",rxin1,0
+:Request "M2 (mol/L)",rxin3,0
+:Request "V2 (L)",rxin4,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=3 Then
+:"0"→rxin3
+:Dialog
+:Title "Find final molarity"
+:Request "M1 (mol/L)",rxin1,0
+:Request "V1 (L)",rxin2,0
+:Request "V2 (L)",rxin4,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=4 Then
+:"0"→rxin4
+:Dialog
+:Title "Find final volume"
+:Request "M1 (mol/L)",rxin1,0
+:Request "V1 (L)",rxin2,0
+:Request "M2 (mol/L)",rxin3,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:{rxin1,rxin2,rxin3,rxin4}→uitext
+:EndIf
+:If uichoice=4 Then
+:Dialog
+:Title "Molarity"
+:Request "Moles (mol)",rxin1,0
+:Request "Volume (L)",rxin2,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:{rxin1,rxin2}→uitext
+:EndIf
+:If uichoice=6 Then
+:1→uiunk
+:Dialog
+:Title "pH / pOH"
+:DropDown "Mode",{"H+ to pH","pH to H+","OH- to pH (25 C)","pOH to OH-"},uiunk
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:If uiunk=1 Then
+:Dialog
+:Title "Find pH"
+:Request "H+ (mol/L)",rxin1,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=2 Then
+:Dialog
+:Title "Find H+"
+:Request "pH",rxin1,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=3 Then
+:Dialog
+:Title "Find pH at 25 C"
+:Request "OH- (mol/L)",rxin1,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:If uiunk=4 Then
+:Dialog
+:Title "Find OH-"
+:Request "pOH",rxin1,0
+:EndDlog
+:If ok=0 Then
+:Cycle
+:EndIf
+:EndIf
+:{rxin1}→uitext
+:EndIf
+:newList(dim(uitext))→uivals
+:1→uigood
+:For uiidx,1,dim(uitext)
+:If dim(uitext[uiidx])=0 Then
+:0→uigood
+:Exit
+:EndIf
+:Try
+:expr(uitext[uiidx])→uival
+:Else
+:ClrErr
+:0→uigood
+:EndTry
+:If uigood=0 Then
+:Exit
+:EndIf
+:If getType(uival)!="NUM" Then
+:0→uigood
+:Exit
+:EndIf
+:uival→uivals[uiidx]
+:EndFor
+:If uigood=0 Then
+:Dialog
+:Title "Input error"
+:Text "Enter valid numeric values."
+:EndDlog
+:Cycle
+:EndIf
+:If uichoice=3 or uichoice=5 Then
+:For uiidx,1,4
+:If uiidx!=uiunk Then
+:If uivals[uiidx]<=0 Then
+:0→uigood
+:Exit
+:EndIf
+:EndIf
+:EndFor
+:If uigood=0 Then
+:Dialog
+:Title "Input error"
+:Text "Known values must be positive."
+:EndDlog
+:Cycle
+:EndIf
+:EndIf
+:If uichoice=1 Then
+:grams({uiform,uivals[1]})
+:EndIf
+:If uichoice=2 Then
+:moles({uiform,uivals[1]})
+:EndIf
+:If uichoice=3 Then
+:gas(uivals)
+:EndIf
+:If uichoice=4 Then
+:molar(uivals)
+:EndIf
+:If uichoice=5 Then
+:dilute(uivals)
+:EndIf
+:If uichoice=6 Then
+:ph({uiunk,uivals[1]})
+:EndIf
+:EndLoop
+:EndLoop
+:setFold(main)
+:ClrIO
+:DispHome
+:EndPrgm
