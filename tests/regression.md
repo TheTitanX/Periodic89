@@ -23,3 +23,9 @@ Target: original TI-89, AMS 2.09. Run from Home or the native menu. Approximate 
 | `periodic\ph({1,0.001})` | pH 3 |
 
 Also verify ESC cancellation, invalid numeric inputs, all gas/dilution unknown selections, all four pH modes, nested brackets, multiple hydrate segments, repeated runs, and clean installation. Verify temporary variables are removed after the planned cleanup revision.
+
+## Quality-of-life regression (2026-11-29)
+
+The author reported that all folder-preservation, cleanup, alternate-spelling and calculation tests in the seven-program test package passed on the original TI-89. Revised Ds and Rg database entries also passed hardware tests.
+
+Final display-name check (pending): lookup 13, Al, aluminum and aluminium must display Aluminum; lookup 55, Cs, cesium and caesium must display Cesium; lookup sulfur and sulphur must display Sulfur. Check partial alternate spellings and numeric lookup as well.

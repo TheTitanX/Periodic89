@@ -10,7 +10,10 @@
 - Added native AMS input dialogs and improved error handling.
 - Tested on an original TI-89 with AMS 2.09.
 - Independent AI-assisted scientific database review: adopted revised predicted configurations for Ds (110) and Rg (111), synchronized the CSV and native database, and verified all 590 field values and binary lengths/checksum.
-- Pending: revised database hardware verification, current-folder preservation, alternative spellings, cleanup, final distribution and clean-install QA.
+- Revised Ds and Rg configurations verified on original TI-89 hardware.
+- Preserve the user's working folder, remove parser scratch variables on normal exits, and accept alternate element spellings; all seven revised programs passed hardware testing.
+- Standardize display names to Aluminum and Cesium; retain alternate spellings for searches.
+- Pending: display-name hardware confirmation, final distribution and clean-install QA.
 
 ## v89.0 — 1999/2000
 
