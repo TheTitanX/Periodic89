@@ -8,7 +8,7 @@ Copyright (c) 1999–2026 Mike Brunner (TITAN).
 
 A periodic table reference and chemistry toolkit written in TI-BASIC for the original TI-89.
 
-> **Status:** Code freeze. The original TI-89 (AMS 2.09) hardware tests, scientific database review, and quality-of-life regressions passed. Final group packaging, clean-install testing, screenshots and publication remain pending.
+> **Status:** Code freeze. The original TI-89 (AMS 2.09) hardware tests, scientific database review, and quality-of-life regressions passed. Screenshots are available below. Final group packaging, clean-install testing and publication remain pending.
 
 ## A little history
 
@@ -26,6 +26,20 @@ The [original Periodic Table v89.0 archive](https://www.ticalc.org/archives/file
 - Ideal gas law, molarity, dilution and pH/pOH calculations.
 - Native AMS menu and input dialogs; direct Home screen commands remain available.
 - Restores the original working folder and removes formula-parser temporary variables on normal exits.
+
+## Screenshots
+
+Captured on the original TI-89 (AMS 2.09), at native 160 × 100 resolution.
+
+| Main menu | Element information | Element details |
+| --- | --- | --- |
+| [![Main menu](screenshots/01-main-menu.png)](screenshots/01-main-menu.png)<br>Main tool selection | [![Element information](screenshots/04-element-info.png)](screenshots/04-element-info.png)<br>Tungsten, atomic number 74 | [![Element details](screenshots/05-element-details.png)](screenshots/05-element-details.png)<br>Tungsten oxidation states and electron configuration |
+
+| Molar mass | Equation balancing | Ideal gas law |
+| --- | --- | --- |
+| [![Molar mass](screenshots/07-molar-mass.png)](screenshots/07-molar-mass.png)<br>Copper sulfate pentahydrate: 249.677 g/mol | [![Equation balancing](screenshots/09-balance.png)](screenshots/09-balance.png)<br>Balanced propane combustion | [![Ideal gas law](screenshots/13-gas-law.png)](screenshots/13-gas-law.png)<br>Volume: 22.414 L |
+
+[View all 17 screenshots](screenshots/README.md).
 
 ## Compatibility and installation
 
