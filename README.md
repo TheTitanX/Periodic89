@@ -14,7 +14,7 @@ A periodic table reference and chemistry toolkit written in TI-BASIC for the ori
 
 I originally wrote Periodic Table in 1999 while attending Largo High School. In 2026, I loaded the old program onto my 28-year-old TI-89, which remarkably still works and has its original backup battery installed. After revisiting a bug reported in a review of the original release, I decided to fix it, update the periodic table and add features to make the program more useful to chemistry students.
 
-The [original Periodic Table v89.0 archive](https://www.ticalc.org/archives/files/fileinfo/111/11193.html) was published on ticalc.org on February 18, 2000.
+The [original Periodic Table v89.0 archive](https://www.ticalc.org/archives/files/fileinfo/111/11193.html) was published on ticalc.org on February 18, 2000. An unchanged copy of the original distribution is preserved in [archive/v89.0](archive/v89.0/).
 
 ## Features
 
