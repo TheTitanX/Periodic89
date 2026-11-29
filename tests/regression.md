@@ -30,9 +30,9 @@ The author reported that all folder-preservation, cleanup, alternate-spelling an
 
 Final display-name check (passed, author-confirmed 2026-11-29): lookup 13, Al, aluminum and aluminium must display Aluminum; lookup 55, Cs, cesium and caesium must display Cesium; lookup sulfur and sulphur must display Sulfur. Repeat these checks as part of clean-install QA.
 
-## Release packaging (pending)
+## Release packaging (passed)
 
-The author confirmed the corrected `readme.89t` opens and displays correctly in the TI-89 Text Editor. The subsequent credit-only revision passes the same structural checks (52 normal-text lines including six blank lines, length fields, EOF and checksum); confirm its display as part of clean-install QA. Test the complete [15-variable group](../bin/periodic.89g) (43,183 bytes; group offsets and all 15 data blocks verified) from a clean installation, then rerun the smoke tests above. No new chemistry logic is introduced in this release-preparation commit.
+The author confirmed the corrected `readme.89t` opens and displays correctly in the TI-89 Text Editor. The subsequent credit-only revision passes the same structural checks (52 normal-text lines including six blank lines, length fields, EOF and checksum); its display was confirmed during clean-install QA. Test the complete [15-variable group](../bin/periodic.89g) (43,183 bytes; group offsets and all 15 data blocks verified) from a clean installation, then rerun the smoke tests above. No new chemistry logic is introduced in this release-preparation commit.
 
 ### Clean-install procedure
 
@@ -42,3 +42,28 @@ The author confirmed the corrected `readme.89t` opens and displays correctly in 
 4. Launch `periodic\exe()` from Home and exercise the main menu, lookup (including alternate spellings), all calculation tools, invalid inputs and ESC cancellation. Repeat the existing direct-command checks above.
 5. Launch from a different working folder and verify that folder is restored on exit. Confirm `getType(periodic\zzvalid)` and `getType(periodic\zzcounts)` both return `"NONE"` after normal completion or handled errors.
 6. Recheck Var-Link: exactly the 15 intended variables in `periodic` after normal completion. Report any transfer errors, unexpected entries or incorrect results before release.
+
+## Final hardware acceptance — 2026-11-29
+
+The author confirmed all 20 clean-installation acceptance tests passed on the original TI-89 running AMS 2.09. Tested group: `c858cf8213d37165b556152f1bf477d3be8cad9b` (Git blob SHA-1, 43,183 bytes). No defects were reported.
+
+- [x] TI Connect transfers group without errors
+- [x] Periodic folder created automatically
+- [x] Exactly 15 variables present
+- [x] Calculator README displays correctly, including revised credits
+- [x] Main menu and About dialog
+- [x] Element lookup by number, symbol and partial name
+- [x] American and alternative element spellings
+- [x] Molar mass, including hydrates
+- [x] Mass percentage composition
+- [x] Equation balancing in EXACT mode
+- [x] Moles-to-grams conversion
+- [x] Grams-to-moles conversion
+- [x] Ideal gas law
+- [x] Molarity
+- [x] Dilution
+- [x] All four pH/pOH modes
+- [x] Invalid input handling and ESC cancellation
+- [x] Original working folder preserved
+- [x] Temporary variables automatically removed
+- [x] Exactly 15 variables remain after testing

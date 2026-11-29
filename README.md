@@ -8,7 +8,7 @@ Copyright (c) 1999–2026 Mike Brunner (TITAN).
 
 A periodic table reference and chemistry toolkit written in TI-BASIC for the original TI-89.
 
-> **Status:** Code freeze. The original TI-89 (AMS 2.09) hardware tests, scientific database review, and quality-of-life regressions passed. Screenshots are available below. The complete group file is available for clean-install testing; final distribution ZIP and publication remain pending.
+> **Status:** v89.2 passed all 20 clean-installation acceptance tests on the original TI-89 (AMS 2.09) on November 29, 2026. The [final distribution ZIP](release/period89.zip) is available; see [release notes](release/RELEASE_NOTES.md).
 
 ## A little history
 
@@ -43,9 +43,11 @@ Captured on the original TI-89 (AMS 2.09), at native 160 × 100 resolution.
 
 ## Compatibility and installation
 
+**[Download Periodic Table v89.2 (period89.zip)](release/period89.zip)**
+
 Developed and tested only on the original TI-89 running AMS 2.09. Other AMS versions and calculators (TI-89 Titanium, TI-92 Plus and Voyage 200) have not been tested. Reports of compatibility issues are welcome; please include the calculator model, AMS version, input and observed behavior.
 
-The complete [periodic.89g](bin/periodic.89g) group file is ready for clean-install testing (43,183 bytes). Back up any existing Periodic folder before replacing it. Transfer the group to the calculator with TI Connect or a compatible transfer utility. From the Home screen, run:
+The complete [periodic.89g](bin/periodic.89g) group file passed clean-installation testing (43,183 bytes). Back up any existing Periodic folder before replacing it. Transfer the group to the calculator with TI Connect or a compatible transfer utility. From the Home screen, run:
 
 ```text
 periodic\exe()

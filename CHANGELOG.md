@@ -1,6 +1,6 @@
 # Changelog
 
-## v89.2 — 2026 (code freeze)
+## v89.2 — 2026-11-29
 
 - Expanded reference database to 118 elements.
 - Corrected the original lookup defect and added partial-name search.
@@ -19,7 +19,8 @@
 - Added named acknowledgment of Marguerite Marks and the original ticalc.org archive link; reverified the revised calculator README structure.
 - Added native screenshot gallery and preserved the original February 2000 ZIP unchanged in the historical archive.
 - Assembled and structurally verified the complete 15-variable group for clean-install testing.
-- Pending: clean-install QA, final distribution ZIP and publication.
+- All 20 clean-installation acceptance tests passed on the original TI-89 running AMS 2.09 on November 29, 2026.
+- Final distribution ZIP assembled from the unchanged, hardware-validated group, release README, PDF guide and MIT license. All four ZIP members passed extraction and CRC-32 checks.
 
 ## v89.0 — 1999/2000
 

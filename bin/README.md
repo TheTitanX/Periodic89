@@ -1,6 +1,6 @@
 # Native TI-89 program files
 
-The 13 `.89p` files are byte-for-byte identical to the tested development binaries; each corresponding source in `../src/` matches its archived source hash. The audited database is in [`../data/dat.89c`](../data/dat.89c). `readme.89t` is a finalized calculator text variable. All 52 lines (including six blank lines) have the normal-text line-type byte (0x20), and the decoded text matches `../docs/calculator-readme.txt`. The file and payload lengths, EOF markers and checksum were verified. The author confirmed correct Text Editor display of the fixed 50-line version on the original TI-89. This credit-only revision uses the same verified encoding; recheck it during clean-install QA. All variables belong in the `periodic` folder. The combined [`periodic.89g`](periodic.89g) group is assembled and structurally verified. Clean-install hardware testing remains pending.
+The 13 `.89p` files are byte-for-byte identical to the tested development binaries; each corresponding source in `../src/` matches its archived source hash. The audited database is in [`../data/dat.89c`](../data/dat.89c). `readme.89t` is a finalized calculator text variable. All 52 lines (including six blank lines) have the normal-text line-type byte (0x20), and the decoded text matches `../docs/calculator-readme.txt`. The file and payload lengths, EOF markers and checksum were verified. The author confirmed correct Text Editor display of the fixed 50-line version on the original TI-89. This credit-only revision uses the same verified encoding; its display was verified during clean-install QA. All variables belong in the `periodic` folder. The combined [`periodic.89g`](periodic.89g) group is assembled and structurally verified. All 20 clean-installation acceptance tests passed on November 29, 2026 (original TI-89, AMS 2.09).
 
 | Program | Git blob SHA-1 |
 | --- | --- |
@@ -20,7 +20,7 @@ The 13 `.89p` files are byte-for-byte identical to the tested development binari
 
 README text variable Git blob SHA-1: `b1d83ef483bfbcb495f438a4e868e52e391db66e`.
 
-## Complete group for clean-install testing
+## Complete hardware-validated group
 
 - File: [periodic.89g](periodic.89g), 43,183 bytes
 - Git blob SHA-1: `c858cf8213d37165b556152f1bf477d3be8cad9b`
@@ -28,4 +28,4 @@ README text variable Git blob SHA-1: `b1d83ef483bfbcb495f438a4e868e52e391db66e`.
 - Contains all 13 programs listed above, the final `dat.89c` and the revised `readme.89t`. No obsolete programs or scratch variables.
 - Every variable data block, including its length field and checksum, matches its corresponding committed standalone file byte-for-byte. Group signature, variable offsets, folder count and total file length were verified against the [TI-89 group file format](https://merthsoft.com/linkguide/ti89/fformat.html).
 
-This is the candidate for final hardware installation testing, not a published release. The standalone files remain the canonical inputs to the group; no executable code or scientific data was changed during assembly.
+This is the final hardware-validated group, included unchanged in the v89.2 distribution. The standalone files remain the canonical inputs to the group; no executable code or scientific data was changed during assembly.
