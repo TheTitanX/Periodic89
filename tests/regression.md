@@ -1,6 +1,6 @@
 # Hardware regression checklist
 
-Target: original TI-89, AMS 2.09. Run from Home or the native menu. Approximate results are subject to displayed precision and final database audit.
+Target: original TI-89, AMS 2.09. Run from Home or the native menu. Approximate results are subject to displayed precision. Scientific database review and subsequent hardware confirmation are complete.
 
 | Command | Expected |
 | --- | --- |
@@ -22,10 +22,14 @@ Target: original TI-89, AMS 2.09. Run from Home or the native menu. Approximate 
 | `periodic\dilute({2,0.1,0.5,0})` | 0.4 L |
 | `periodic\ph({1,0.001})` | pH 3 |
 
-Also verify ESC cancellation, invalid numeric inputs, all gas/dilution unknown selections, all four pH modes, nested brackets, multiple hydrate segments, repeated runs, and clean installation. Verify temporary variables are removed after the planned cleanup revision.
+Also verify ESC cancellation, invalid numeric inputs, all gas/dilution unknown selections, all four pH modes, nested brackets, multiple hydrate segments, repeated runs, and clean installation. Verify temporary variables are removed on normal exits.
 
 ## Quality-of-life regression (2026-11-29)
 
 The author reported that all folder-preservation, cleanup, alternate-spelling and calculation tests in the seven-program test package passed on the original TI-89. Revised Ds and Rg database entries also passed hardware tests.
 
-Final display-name check (pending): lookup 13, Al, aluminum and aluminium must display Aluminum; lookup 55, Cs, cesium and caesium must display Cesium; lookup sulfur and sulphur must display Sulfur. Check partial alternate spellings and numeric lookup as well.
+Final display-name check (passed, author-confirmed 2026-11-29): lookup 13, Al, aluminum and aluminium must display Aluminum; lookup 55, Cs, cesium and caesium must display Cesium; lookup sulfur and sulphur must display Sulfur. Repeat these checks as part of clean-install QA.
+
+## Release packaging (pending)
+
+Verify the newly prepared `readme.89t` opens in the TI-89 Text Editor. Test the complete 15-variable group from a clean installation, then rerun the smoke tests above. No new chemistry logic is introduced in this release-preparation commit.

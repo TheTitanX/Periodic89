@@ -1,6 +1,6 @@
 # Changelog
 
-## v89.2 — 2026 (in development)
+## v89.2 — 2026 (code freeze)
 
 - Expanded reference database to 118 elements.
 - Corrected the original lookup defect and added partial-name search.
@@ -13,7 +13,10 @@
 - Revised Ds and Rg configurations verified on original TI-89 hardware.
 - Preserve the user's working folder, remove parser scratch variables on normal exits, and accept alternate element spellings; all seven revised programs passed hardware testing.
 - Standardize display names to Aluminum and Cesium; retain alternate spellings for searches.
-- Pending: display-name hardware confirmation, final distribution and clean-install QA.
+- Revised display names verified on original TI-89 hardware.
+- All 13 tested native binaries and corresponding sources verified and committed.
+- Finalized user guide and calculator README; calculator text-variable display still requires hardware confirmation.
+- Pending: screenshots, combined group packaging, clean-install QA and publication.
 
 ## v89.0 — 1999/2000
 

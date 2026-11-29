@@ -1,24 +1,29 @@
 # Periodic Table v89.2 (Periodic89)
 
-**By Michael Brunner (Titan_X) | Originally developed in 1999 • Revised in 2026**
+**By Michael Brunner (Titan_X)**
+
+Originally developed in 1999 • Revised in 2026
+
+Copyright (c) 1999–2026 Mike Brunner (TITAN).
 
 A periodic table reference and chemistry toolkit written in TI-BASIC for the original TI-89.
 
-> **Development status:** v89.2 has passed feature testing on original TI-89 hardware running AMS 2.09. The scientific database audit, temporary-variable cleanup, final packaging and clean-installation regression tests are still pending. No final v89.2 release has been published.
+> **Status:** Code freeze. The original TI-89 (AMS 2.09) hardware tests, scientific database review, and quality-of-life regressions passed. Final group packaging, clean-install testing, screenshots and publication remain pending.
 
 ## A little history
 
-I originally wrote Periodic Table in 1999 while attending Largo High School. In 2026, I loaded the old program onto my 28-year-old TI-89. After revisiting a bug reported in a review of the original release, I decided to fix it, update the periodic table and add features to make the program more useful to chemistry students.
+I originally wrote Periodic Table in 1999 while attending Largo High School. In 2026, I loaded the old program onto my 28-year-old TI-89, which remarkably still works and has its original backup battery installed. After revisiting a bug reported in a review of the original release, I decided to fix it, update the periodic table and add features to make the program more useful to chemistry students.
 
 ## Features
 
 - Reference database covering all 118 recognized elements, with atomic weights, selected oxidation states and electron configurations.
-- Search by atomic number, symbol, full or partial element name.
+- Case-insensitive search by atomic number, symbol, full or partial name; alternate spellings accepted.
 - Molar mass and percentage composition, including nested groups and hydrates.
 - Chemical equation balancing.
 - Moles-to-grams and grams-to-moles conversions.
 - Ideal gas law, molarity, dilution and pH/pOH calculations.
 - Native AMS menu and input dialogs; direct Home screen commands remain available.
+- Restores the original working folder and removes formula-parser temporary variables on normal exits.
 
 ## Compatibility and installation
 
@@ -30,7 +35,11 @@ The eventual release will contain a complete `periodic.89g` group file. Transfer
 periodic\exe()
 ```
 
-The final group file is not yet available. Do not treat development files as a complete installation.
+The final group file is not yet available. The individual [calculator program binaries](bin/), [audited database](data/dat.89c), and [on-calculator README](bin/readme.89t) are available for development/testing. Keep all 15 calculator variables together in `periodic`.
+
+**[Read the complete five-page PDF user guide](docs/Periodic_v89.2_README.pdf)**
+
+The [TI-BASIC sources](src/) match the hardware-tested program binaries byte-for-byte under the native program encoding. See [binary verification details](bin/README.md) and the [regression checklist](tests/regression.md).
 
 ## Quick command reference
 
@@ -51,13 +60,15 @@ Chemical symbols are case-sensitive in formulas. Use a period for hydrates (e.g.
 
 ## Scientific notes
 
-The balancer conserves atoms; it does not establish whether a reaction can actually occur. The gas law and concentration-based pH calculations are idealized. Elements without standard atomic weights are not used for molar mass calculations. The scientific data remain subject to final verification.
+The balancer conserves atoms; it does not establish whether a reaction can actually occur. The gas law and concentration-based pH calculations are idealized. Elements without standard atomic weights are not used for molar mass calculations. The independent AI-assisted scientific review is documented in [data/README.md](data/README.md). The revised predicted configurations and American English display names have passed hardware tests; both spellings of Aluminum, Cesium and Sulfur remain searchable.
 
 ## Acknowledgments
 
 Thank you to the person who reviewed the original program on ticalc.org and brought the bug to my attention. A shout-out to the Largo High School class of 2000!
 
 This release is dedicated to the memory of my high school chemistry teacher, Jane Lechman, who I learned passed away in 2026. Thank you, Mrs. Lechman.
+
+Original research credit: Mike Brunner and Ronn Raszetnik, Jr.
 
 Thanks also to the TI calculator programming community and ticalc.org for preserving these programs over the years.
 
