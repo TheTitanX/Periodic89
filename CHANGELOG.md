@@ -17,7 +17,9 @@
 - All 13 tested native binaries and corresponding sources verified and committed.
 - Finalized user guide and calculator README; fixed text-variable line markers and confirmed correct display on original TI-89 hardware.
 - Added named acknowledgment of Marguerite Marks and the original ticalc.org archive link; reverified the revised calculator README structure.
-- Pending: screenshots, combined group packaging, clean-install QA and publication.
+- Added native screenshot gallery and preserved the original February 2000 ZIP unchanged in the historical archive.
+- Assembled and structurally verified the complete 15-variable group for clean-install testing.
+- Pending: clean-install QA, final distribution ZIP and publication.
 
 ## v89.0 — 1999/2000
 

@@ -32,4 +32,13 @@ Final display-name check (passed, author-confirmed 2026-11-29): lookup 13, Al, a
 
 ## Release packaging (pending)
 
-The author confirmed the corrected `readme.89t` opens and displays correctly in the TI-89 Text Editor. The subsequent credit-only revision passes the same structural checks (52 normal-text lines including six blank lines, length fields, EOF and checksum); confirm its display as part of clean-install QA. Test the complete 15-variable group from a clean installation, then rerun the smoke tests above. No new chemistry logic is introduced in this release-preparation commit.
+The author confirmed the corrected `readme.89t` opens and displays correctly in the TI-89 Text Editor. The subsequent credit-only revision passes the same structural checks (52 normal-text lines including six blank lines, length fields, EOF and checksum); confirm its display as part of clean-install QA. Test the complete [15-variable group](../bin/periodic.89g) (43,183 bytes; group offsets and all 15 data blocks verified) from a clean installation, then rerun the smoke tests above. No new chemistry logic is introduced in this release-preparation commit.
+
+### Clean-install procedure
+
+1. Back up existing calculator data, including the existing `periodic` folder. Remove only that folder and its contents, leaving unrelated variables and folders intact.
+2. Transfer `bin/periodic.89g` via TI Connect to the original TI-89 running AMS 2.09. Verify the `periodic` folder is created and contains exactly 13 programs, `dat` (data), and `readme` (text). The parser helpers must be `zfrmprse` and `zsegprse`; no obsolete parser or scratch variables should be present.
+3. Open the calculator README in the Text Editor and verify the revised credits, then set EXACT mode for equation-balancing tests.
+4. Launch `periodic\exe()` from Home and exercise the main menu, lookup (including alternate spellings), all calculation tools, invalid inputs and ESC cancellation. Repeat the existing direct-command checks above.
+5. Launch from a different working folder and verify that folder is restored on exit. Confirm `getType(periodic\zzvalid)` and `getType(periodic\zzcounts)` both return `"NONE"` after normal completion or handled errors.
+6. Recheck Var-Link: exactly the 15 intended variables in `periodic` after normal completion. Report any transfer errors, unexpected entries or incorrect results before release.

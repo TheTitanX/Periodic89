@@ -8,7 +8,7 @@ Copyright (c) 1999–2026 Mike Brunner (TITAN).
 
 A periodic table reference and chemistry toolkit written in TI-BASIC for the original TI-89.
 
-> **Status:** Code freeze. The original TI-89 (AMS 2.09) hardware tests, scientific database review, and quality-of-life regressions passed. Screenshots are available below. Final group packaging, clean-install testing and publication remain pending.
+> **Status:** Code freeze. The original TI-89 (AMS 2.09) hardware tests, scientific database review, and quality-of-life regressions passed. Screenshots are available below. The complete group file is available for clean-install testing; final distribution ZIP and publication remain pending.
 
 ## A little history
 
@@ -45,13 +45,13 @@ Captured on the original TI-89 (AMS 2.09), at native 160 × 100 resolution.
 
 Developed and tested only on the original TI-89 running AMS 2.09. Other AMS versions and calculators (TI-89 Titanium, TI-92 Plus and Voyage 200) have not been tested. Reports of compatibility issues are welcome; please include the calculator model, AMS version, input and observed behavior.
 
-The eventual release will contain a complete `periodic.89g` group file. Transfer it to the calculator with TI Connect or a compatible transfer utility. From the Home screen, run:
+The complete [periodic.89g](bin/periodic.89g) group file is ready for clean-install testing (43,183 bytes). Back up any existing Periodic folder before replacing it. Transfer the group to the calculator with TI Connect or a compatible transfer utility. From the Home screen, run:
 
 ```text
 periodic\exe()
 ```
 
-The final group file is not yet available. The individual [calculator program binaries](bin/), [audited database](data/dat.89c), and [on-calculator README](bin/readme.89t) are available for development/testing. Keep all 15 calculator variables together in `periodic`.
+The group contains all 15 required variables in the `periodic` folder. The individual [calculator program binaries](bin/), [audited database](data/dat.89c), and [on-calculator README](bin/readme.89t) are available separately for development/testing. Keep all 15 calculator variables together in `periodic`.
 
 **[Read the complete five-page PDF user guide](docs/Periodic_v89.2_README.pdf)**
 
