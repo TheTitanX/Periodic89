@@ -46,5 +46,7 @@ GitHub: github.com/TheTitanX/Periodic89
 
 Original credits: Mike Brunner (concept/programming/research);
 Ronn Raszetnik, Jr. (research); Jane Lechman (special thanks).
-Thanks to the reviewer on ticalc.org and Largo High Class of 2000.
+Thanks to Marguerite Marks for her 2008 review on ticalc.org,
+which helped inspire this revision.
+Shout-out to the Largo High School Class of 2000!
 Dedicated to the memory of Jane Lechman.

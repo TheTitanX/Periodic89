@@ -15,9 +15,10 @@
 - Standardize display names to Aluminum and Cesium; retain alternate spellings for searches.
 - Revised display names verified on original TI-89 hardware.
 - All 13 tested native binaries and corresponding sources verified and committed.
-- Finalized user guide and calculator README; calculator text-variable display still requires hardware confirmation.
+- Finalized user guide and calculator README; fixed text-variable line markers and confirmed correct display on original TI-89 hardware.
+- Added named acknowledgment of Marguerite Marks and the original ticalc.org archive link; reverified the revised calculator README structure.
 - Pending: screenshots, combined group packaging, clean-install QA and publication.
 
 ## v89.0 — 1999/2000
 
-Original TI-BASIC periodic table reference, written in 1999 and archived on ticalc.org in February 2000.
+Original TI-BASIC periodic table reference, written in 1999 and [archived on ticalc.org on February 18, 2000](https://www.ticalc.org/archives/files/fileinfo/111/11193.html).

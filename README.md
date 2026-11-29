@@ -14,6 +14,8 @@ A periodic table reference and chemistry toolkit written in TI-BASIC for the ori
 
 I originally wrote Periodic Table in 1999 while attending Largo High School. In 2026, I loaded the old program onto my 28-year-old TI-89, which remarkably still works and has its original backup battery installed. After revisiting a bug reported in a review of the original release, I decided to fix it, update the periodic table and add features to make the program more useful to chemistry students.
 
+The [original Periodic Table v89.0 archive](https://www.ticalc.org/archives/files/fileinfo/111/11193.html) was published on ticalc.org on February 18, 2000.
+
 ## Features
 
 - Reference database covering all 118 recognized elements, with atomic weights, selected oxidation states and electron configurations.
@@ -64,7 +66,9 @@ The balancer conserves atoms; it does not establish whether a reaction can actua
 
 ## Acknowledgments
 
-Thank you to the person who reviewed the original program on ticalc.org and brought the bug to my attention. A shout-out to the Largo High School class of 2000!
+Special thanks to Marguerite Marks, whose March 17, 2008 review of the original Periodic Table v89.0 on ticalc.org brought a programming error to my attention. Her feedback helped inspire me to revisit, correct, and expand this program in 2026, more than a quarter-century after I originally developed it.
+
+A shout-out to the Largo High School class of 2000!
 
 This release is dedicated to the memory of my high school chemistry teacher, Jane Lechman, who I learned passed away in 2026. Thank you, Mrs. Lechman.
 
