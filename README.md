@@ -57,7 +57,7 @@ The group contains all 15 required variables in the `periodic` folder. The indiv
 
 **[Read the complete five-page PDF user guide](docs/Periodic_v89.2_README.pdf)**
 
-The [TI-BASIC sources](src/) match the hardware-tested program binaries byte-for-byte under the native program encoding. See [binary verification details](bin/README.md) and the [regression checklist](tests/regression.md).
+All 13 [TI-BASIC sources](src/) were verified against the program bodies extracted from the hardware-tested group, with exact byte-for-byte agreement after applying TI-89 character encoding and line-ending conventions. See [binary verification details](bin/README.md) and the [regression checklist](tests/regression.md).
 
 ## Quick command reference
 
@@ -94,4 +94,4 @@ Thanks also to the TI calculator programming community and ticalc.org for preser
 
 ## License
 
-MIT — Copyright (c) 1999–2026 Michael Brunner (Titan_X).
+MIT — Copyright (c) 1999–2026 Mike Brunner (TITAN).
