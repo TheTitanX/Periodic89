@@ -32,4 +32,4 @@ Final display-name check (passed, author-confirmed 2026-11-29): lookup 13, Al, a
 
 ## Release packaging (pending)
 
-Verify the newly prepared `readme.89t` opens in the TI-89 Text Editor. Test the complete 15-variable group from a clean installation, then rerun the smoke tests above. No new chemistry logic is introduced in this release-preparation commit.
+Verify the corrected `readme.89t` opens in the TI-89 Text Editor, with the first character of every line intact, all six blank lines visible, and no command or print-object lines. The normal-text line markers, lengths, EOF and checksum have passed structural checks. Test the complete 15-variable group from a clean installation, then rerun the smoke tests above. No new chemistry logic is introduced in this release-preparation commit.

@@ -1,6 +1,6 @@
 # Native TI-89 program files
 
-The 13 `.89p` files are byte-for-byte identical to the tested development binaries; each corresponding source in `../src/` matches its archived source hash. The audited database is in [`../data/dat.89c`](../data/dat.89c). `readme.89t` is a newly finalized calculator text variable; transfer and Text Editor display still require hardware confirmation. All variables belong in the `periodic` folder. A combined `.89g` release and clean-install test remain pending.
+The 13 `.89p` files are byte-for-byte identical to the tested development binaries; each corresponding source in `../src/` matches its archived source hash. The audited database is in [`../data/dat.89c`](../data/dat.89c). `readme.89t` is a finalized calculator text variable. All 50 lines (including six blank lines) have the normal-text line-type byte (0x20), and the decoded text matches `../docs/calculator-readme.txt`. The file and payload lengths, EOF markers and checksum were verified. Transfer and Text Editor display still require hardware confirmation. All variables belong in the `periodic` folder. A combined `.89g` release and clean-install test remain pending.
 
 | Program | Git blob SHA-1 |
 | --- | --- |
@@ -17,3 +17,5 @@ The 13 `.89p` files are byte-for-byte identical to the tested development binari
 | ph.89p | `db7b2c25c26508f13c4f0e1a3f0c19e4ec7d8e42` |
 | zfrmprse.89p | `fdfa705b7dc18393ac29546cba240f5047d8bff8` |
 | zsegprse.89p | `0ed6d1bda0404b5e758f38ea8bd42873feab8cf0` |
+
+README text variable Git blob SHA-1: `e51b8703093f7790d4e2919fcb96a9e3d90db8c8`.
