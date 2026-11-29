@@ -16,13 +16,13 @@ All 17 captures were taken on the original TI-89 running AMS 2.09. The original 
 
 | Conversions | Moles to grams | Grams to moles |
 | --- | --- | --- |
-| [![Conversions](10-conversions.png)](10-conversions.png)<br>Chemistry calculations submenu | [![Moles to grams](11-grams.png)](11-grams.png)<br>2 mol H2O: 36.03 g | [![Grams to moles](12-moles.png)](12-moles.png)<br>H2O: 2 mol |
+| [![Conversions](10-conversions.png)](10-conversions.png)<br>Chemistry calculations submenu | [![Moles to grams](11-grams.png)](11-grams.png)<br>Convert 2 mol of H₂O to mass: 36.03 g. | [![Grams to moles](12-moles.png)](12-moles.png)<br>Convert 36.03 g of H₂O to amount: 2 mol. |
 
 | Ideal gas law | Molarity | Dilution |
 | --- | --- | --- |
-| [![Ideal gas law](13-gas-law.png)](13-gas-law.png)<br>Volume: 22.414 L | [![Molarity](14-molarity.png)](14-molarity.png)<br>0.25 mol/L | [![Dilution](15-dilution.png)](15-dilution.png)<br>Final volume: 0.4 L |
+| [![Ideal gas law](13-gas-law.png)](13-gas-law.png)<br>Calculate the volume of 1 mol of an ideal gas at 1 atm and 273.15 K: 22.414 L. | [![Molarity](14-molarity.png)](14-molarity.png)<br>Calculate molarity for 0.5 mol of solute in 2 L of solution: 0.25 mol/L. | [![Dilution](15-dilution.png)](15-dilution.png)<br>Calculate the final volume when 0.1 L of a 2 M solution is diluted to 0.5 M: 0.4 L. |
 
 | pH | Calculator README |   |
 | --- | --- | --- |
-| [![pH](16-ph.png)](16-ph.png)<br>pH 3 | [![Calculator README](17-readme.png)](17-readme.png)<br>TI-89 Text Editor |   |
+| [![pH](16-ph.png)](16-ph.png)<br>Calculate pH from an H⁺ concentration of 0.001 mol/L: pH 3. | [![Calculator README](17-readme.png)](17-readme.png)<br>TI-89 Text Editor |   |
 

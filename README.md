@@ -37,7 +37,7 @@ Captured on the original TI-89 (AMS 2.09), at native 160 × 100 resolution.
 
 | Molar mass | Equation balancing | Ideal gas law |
 | --- | --- | --- |
-| [![Molar mass](screenshots/07-molar-mass.png)](screenshots/07-molar-mass.png)<br>Copper sulfate pentahydrate: 249.677 g/mol | [![Equation balancing](screenshots/09-balance.png)](screenshots/09-balance.png)<br>Balanced propane combustion | [![Ideal gas law](screenshots/13-gas-law.png)](screenshots/13-gas-law.png)<br>Volume: 22.414 L |
+| [![Molar mass](screenshots/07-molar-mass.png)](screenshots/07-molar-mass.png)<br>Copper sulfate pentahydrate: 249.677 g/mol | [![Equation balancing](screenshots/09-balance.png)](screenshots/09-balance.png)<br>Balanced propane combustion | [![Ideal gas law](screenshots/13-gas-law.png)](screenshots/13-gas-law.png)<br>Calculate the volume of 1 mol of an ideal gas at 1 atm and 273.15 K: 22.414 L. |
 
 [View all 17 screenshots](screenshots/README.md).
 
