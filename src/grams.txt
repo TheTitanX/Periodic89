@@ -1,13 +1,20 @@
 grams(args)
 :Prgm
+:Local rxfold
 :Local rxform,rxamt,rxidx,rxtotal,rxwt
-:setFold(periodic)
+:setFold(periodic)→rxfold
 :If getType(args) != "LIST" Then
 :Dialog
 :Title "Input error"
 :Text "Use {formula,moles}."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :Return
 :EndIf
 :If dim(args) != 2 Then
@@ -15,7 +22,13 @@ grams(args)
 :Title "Input error"
 :Text "Use {formula,moles}."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :Return
 :EndIf
 :args[1]→rxform
@@ -25,7 +38,13 @@ grams(args)
 :Title "Input error"
 :Text "Enter numeric moles."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :Return
 :EndIf
 :If rxamt<0 Then
@@ -33,7 +52,13 @@ grams(args)
 :Title "Input error"
 :Text "Moles cannot be negative."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :Return
 :EndIf
 :zfrmprse(rxform)
@@ -42,7 +67,13 @@ grams(args)
 :Title "Error"
 :Text "Invalid chemical formula."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :Return
 :EndIf
 :0→rxtotal
@@ -54,7 +85,13 @@ grams(args)
 :Title "Error"
 :Text "No standard atomic weight."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :Return
 :EndIf
 :rxtotal+expr(rxwt)*zzcounts[rxidx]→rxtotal
@@ -65,5 +102,11 @@ grams(args)
 :Text rxform
 :Text string(approx(rxamt*rxtotal))&" g"
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :EndPrgm

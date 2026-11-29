@@ -1,13 +1,20 @@
 percent(formula)
 :Prgm
+:Local rxfold
 :Local rxidx,rxtotal,rxwt,rxct,rxids,rxk,rxnum,rxparts
-:setFold(periodic)
+:setFold(periodic)→rxfold
 :If getType(formula) != "STR" Then
 :Dialog
 :Title "Error"
 :Text "Invalid chemical formula."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -17,7 +24,13 @@ percent(formula)
 :Title "Error"
 :Text "Invalid chemical formula."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -28,7 +41,13 @@ percent(formula)
 :Title "Error"
 :Text "Invalid chemical formula."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -51,7 +70,13 @@ percent(formula)
 :Title "Error"
 :Text "No standard atomic weight."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -72,7 +97,13 @@ percent(formula)
 :Exit
 :EndIf
 :EndFor
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :EndPrgm

@@ -1,10 +1,11 @@
 exe()
 :Prgm
+:Local rxfold
 :Local uimain,uichoice,uiunk,uiform
 :Local rxin1,rxin2,rxin3,rxin4,uitext,uivals,uiidx,uival,uigood
+:setFold(periodic)→rxfold
 :1→uimain
 :Loop
-:setFold(periodic)
 :Dialog
 :Title "Periodic v89.2"
 :DropDown "Tool",{"Element lookup","Molar mass","Mass percent","Balance equation","Conversions","About","Exit"},uimain
@@ -62,7 +63,6 @@ exe()
 :EndIf
 :1→uichoice
 :Loop
-:setFold(periodic)
 :Dialog
 :Title "Conversions"
 :DropDown "Tool",{"Moles to grams","Grams to moles","Ideal gas law","Molarity","Dilution","pH / pOH","Back"},uichoice
@@ -352,7 +352,13 @@ exe()
 :EndIf
 :EndLoop
 :EndLoop
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :EndPrgm

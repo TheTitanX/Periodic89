@@ -1,15 +1,22 @@
 balance(reaction)
 :Prgm
+:Local rxfold
 :Local rxsep,rxlen,rxside,rxsect,rxpos,rxch,rxterm,rxterms,rxsign,rxn
 :Local rxmat,rxrr,rxcoef,rxscale,rxval,rxres,rxrow,rxcol
 :Local rxfull,rxused,rxrows,rxvec
-:setFold(periodic)
+:setFold(periodic)→rxfold
 :If getType(reaction) != "STR" Then
 :Dialog
 :Title "Input error"
 :Text "Enter a reaction string."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -21,7 +28,13 @@ balance(reaction)
 :Title "Separator error"
 :Text "Use = between sides."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -31,7 +44,13 @@ balance(reaction)
 :Title "Input error"
 :Text "Missing chemical formula."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -41,7 +60,13 @@ balance(reaction)
 :Title "Separator error"
 :Text "Use only one =."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -64,7 +89,13 @@ balance(reaction)
 :Title "Input error"
 :Text "Missing chemical formula."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -75,7 +106,13 @@ balance(reaction)
 :Title "Input error"
 :Text "Maximum 10 species."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -95,7 +132,13 @@ balance(reaction)
 :Title "Mode error"
 :Text "Set Exact/Approx to EXACT."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -122,7 +165,13 @@ balance(reaction)
 :Title "Invalid formula"
 :Text rxterms[rxcol]
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -158,7 +207,13 @@ balance(reaction)
 :Title "Balance error"
 :Text "No unique positive balance."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -178,7 +233,13 @@ balance(reaction)
 :Title "Balance error"
 :Text "No unique positive balance."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -189,7 +250,13 @@ balance(reaction)
 :Title "Balance error"
 :Text "No unique positive balance."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -203,7 +270,13 @@ balance(reaction)
 :Title "Balance error"
 :Text "No unique positive balance."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -217,7 +290,13 @@ balance(reaction)
 :Title "Balance error"
 :Text "Noninteger coefficient."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -234,7 +313,13 @@ balance(reaction)
 :Title "Balance error"
 :Text "Atom check failed."
 :EndDlog
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
@@ -266,14 +351,26 @@ balance(reaction)
 :Text "Coefficient: "&string(rxcoef[rxcol])
 :EndDlog
 :If ok=0 Then
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :Return
 :EndIf
 :EndFor
 :EndIf
-:setFold(main)
+:If getType(zzvalid) != "NONE" Then
+:DelVar zzvalid
+:EndIf
+:If getType(zzcounts) != "NONE" Then
+:DelVar zzcounts
+:EndIf
+:setFold(#rxfold)
 :ClrIO
 :DispHome
 :EndPrgm
