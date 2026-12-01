@@ -8,13 +8,13 @@ Copyright (c) 1999–2026 Mike Brunner (TITAN).
 
 A periodic table reference and chemistry toolkit written in TI-BASIC for the original TI-89.
 
-> **Status:** v89.2 passed all 20 clean-installation acceptance tests on the original TI-89 (AMS 2.09) on November 29, 2026. The [final distribution ZIP](release/period89.zip) is available; see [release notes](release/RELEASE_NOTES.md).
+> **Status:** v89.2 passed all 20 clean-installation acceptance tests on the original TI-89 (AMS 2.09) on November 29, 2026. The [final distribution ZIP](release/period89.zip) is available; see [release notes](release/RELEASE_NOTES.md). Published on ticalc.org on December 1, 2026: [official archive download](https://www.ticalc.org/archives/files/fileinfo/111/11193.html).
 
 ## A little history
 
 I originally wrote Periodic Table in 1999 while attending Largo High School. In 2026, I loaded the old program onto my 28-year-old TI-89, which remarkably still works and has its original backup battery installed. After revisiting a bug reported in a review of the original release, I decided to fix it, update the periodic table and add features to make the program more useful to chemistry students.
 
-The [original Periodic Table v89.0 archive](https://www.ticalc.org/archives/files/fileinfo/111/11193.html) was published on ticalc.org on February 18, 2000. An unchanged copy of the original distribution is preserved in [archive/v89.0](archive/v89.0/).
+The original Periodic Table v89.0 was published on ticalc.org on February 18, 2000. The [same archive entry](https://www.ticalc.org/archives/files/fileinfo/111/11193.html) was updated to v89.2 on December 1, 2026, retaining its historical download record and review. An unchanged copy of the original distribution is preserved in [archive/v89.0](archive/v89.0/).
 
 The [original TI-92 release, Periodic Table v92.0](archive/v92.0/), is preserved as originally distributed. It is a historical release and will not receive the features and fixes introduced in v89.2.
 
