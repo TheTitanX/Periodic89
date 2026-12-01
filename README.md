@@ -24,7 +24,7 @@ The [original TI-92 release, Periodic Table v92.0](archive/v92.0/), is preserved
 | --- | --- |
 | [2001 ticalc.org compilation CD, revision B](https://archive.org/details/ticalc-org-cd) | [TI-89 v89.0](https://archive.org/download/ticalc-org-cd/ticalc_org_rev_b.iso/archives%2F89%2Fbasic%2Fscience%2Fperiod89.zip%2Freadme.txt) and [TI-92 v92.0](https://archive.org/download/ticalc-org-cd/ticalc_org_rev_b.iso/archives%2F92%2Fbasic%2Fscience%2Fperiod92.zip%2Freadme.txt) |
 
-Texas Instruments distributed this compilation with its TI-Fun Kit and Connectivity Value Kit. The Periodic Table program found on the separate TI Resource CD credits [Joe Bessette](https://archive.org/download/ti-resource-cd-v-2.4/TI%20Resource%20CD%20-%20v2.4.iso/CALCPROG%2FUSA%2F89%2FPERIODIC.TXT).
+Texas Instruments distributed this compilation with its TI-Fun Kit and Connectivity Value Kit.
 
 ## Features
 
